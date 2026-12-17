@@ -7,6 +7,7 @@ A collection of [Agent Skills](https://agentskills.io) by Kazuki Nagata.
 | Skill | Description |
 | --- | --- |
 | [subtract](skills/subtract/SKILL.md) | Cut a text down to what matters, and list what was cut. |
+| [project-token-checkup](skills/project-token-checkup/SKILL.md) | Diagnose and reduce token usage in a Claude project, and add missing usage rules. |
 
 ## Install
 
