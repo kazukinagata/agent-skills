@@ -25,7 +25,7 @@ Use these mechanics to judge what is wasteful. Exact costs depend on the environ
 
 Read the following and mark each item "OK" or "needs action".
 
-1. **Project instructions and schedules** (the project settings tool): do the instructions contain the standard rules in step 4? Does any scheduled task run more often than its job needs?
+1. **Project instructions and schedules** (the project settings tool): which of the step 4 rules are missing and still fit the project's situation? Does any scheduled task run more often than its job needs?
 2. **Threads** (list threads, including their pull requests):
    - threads reused for a long time, with long conversations
    - threads still watching PRs that are merged or closed
@@ -51,17 +51,30 @@ Removing connectors and changing project settings affect everything in the proje
 
 ### 4. Add missing rules to the project instructions
 
-Standard rules:
+Do not recommend the whole list blindly. Recommend only the rules that are missing, that fit the project's current situation, and that the right session does not already have.
 
-- Report progress on the checklist. Reply only with a result, a blocker, or a question.
-- Do not reuse a thread that has been idle for over an hour; start a new one.
-- Keep MEMORY.md as an index only; write details in separate files.
-- Watch the PRs you open. Do not reply on CI passes or minor comments; quietly fix and push what you can, and reply only when the user needs to decide something.
-- Always stop watching a PR once it is merged or closed.
-- When a thread's conversation has grown heavy, hand its PR watch to a new, light thread.
-- Do not watch chat apps such as Slack continuously. Pick up messages with a scheduled check at set times, and report only when there is a reply.
+**4-1. Pick the candidates by situation.** Each rule below says who it is for and when it applies. Drop a rule whose condition is not true now (for example, skip the Slack rule when no chat app is connected or watched).
 
-Write the rules in the language the instructions already use. Skip any rule they already cover in substance. When adding, keep every existing line and only append. The user's existing rules may encode decisions you cannot see.
+| Rule | For | Applies when |
+| --- | --- | --- |
+| Report progress on the checklist. Reply only with a result, a blocker, or a question. | threads | threads post progress replies |
+| Keep MEMORY.md as an index only; write details in separate files. | threads and coordinator | MEMORY.md holds details |
+| Watch the PRs you open. Do not reply on CI passes or minor comments; quietly fix and push what you can, and reply only when the user needs to decide something. | threads | threads open PRs |
+| Always stop watching a PR once it is merged or closed. | threads | threads open PRs |
+| When a thread's conversation has grown heavy, hand its PR watch to a new, light thread. | threads | PR-watching threads run long |
+| Do not reuse a thread that has been idle for over an hour; start a new one. | coordinator | threads are reused over a long time |
+| Do not watch chat apps such as Slack continuously. Pick up messages with a scheduled check at set times, and report only when there is a reply. | coordinator | a chat app is connected or watched |
+
+**4-2. Check for overlap before proposing.** A session may already hold a rule that the project instructions lack (built-in rules, memory, its own instructions). Ask both sides, in one message each:
+
+- ask a thread session (message one active thread) which candidate rules for "threads" it already follows;
+- check the coordinator's own rules for the candidates marked "coordinator" (and, where you are the coordinator, say which ones you already follow).
+
+Treat a rule as covered only when the session names it in substance. If a reply is missing, do not assume it is covered; mark it "unconfirmed" and keep it in the proposal. Remove the confirmed overlaps and say which ones you removed and why. A half-covered rule stays, narrowed to the missing part (for example, keep "stop watching once merged or closed" when the thread already follows "do not reply on CI passes").
+
+Also skip any rule the project instructions already cover in substance, and check project memory for a bridging copy of the same rule (it may already be written there as a temporary stand-in).
+
+**4-3. Write the rules.** Write them in the language the instructions already use. Label each rule by who it is for if the instructions have no such sections. Keep every existing line and only append. The user's existing rules may encode decisions you cannot see.
 
 ### 5. Report
 
@@ -69,4 +82,4 @@ Keep it short:
 
 - problems found and what you fixed
 - what the user should decide (connectors, settings)
-- the rules you added
+- the rules you added, and the ones you left out because a session already has them, the situation does not need them, or they were already in the instructions
